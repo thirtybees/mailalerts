@@ -971,6 +971,10 @@ class MailAlerts extends Module
             return '';
         }
 
+        if (!$params['product']->available_for_order) {
+            return '';
+        }
+
         if ($this->customer_qty === static::CUSTOMER_NOTIFICATION_DISABLED) {
             return '';
         }

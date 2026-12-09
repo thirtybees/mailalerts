@@ -110,9 +110,9 @@ class MailalertsActionsModuleFrontController extends ModuleFrontController
             die('2');
         }
 
-        // verify that product exists
+        // verify that product exists and is available for order
         $product = new Product($idProduct);
-        if (! Validate::isLoadedObject($product)) {
+        if (! Validate::isLoadedObject($product) || !$product->available_for_order) {
             die('0');
         }
 
